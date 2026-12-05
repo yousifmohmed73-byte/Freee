@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUREO AI SOLVER PRO</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ color:#fff;
+ font-family:Cairo,Arial;
+ background:
+ radial-gradient(circle at 80% 0%,#123c70,transparent 35%),
+ linear-gradient(145deg,#050b1b,#07152f,#101b36);
+}
+
+header{text-align:center;padding:30px 15px}
+
+.logo{
+ width:70px;height:70px;margin:auto;
+ display:grid;place-items:center;
+ border:1px solid #efc76b;
+ border-radius:22px;
+ color:#efc76b;font-size:32px;
+ box-shadow:0 0 30px #37d7ff55;
+}
+
+h1{
+ font-size:30px;
+ background:linear-gradient(90deg,#fff,#62e5ff,#f4d68b);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.subtitle{color:#b7c8e3;font-size:13px}
+
+.container{
+ max-width:850px;
+ margin:auto;
+ padding:10px 15px 40px;
+}
+
+.card{
+ background:linear-gradient(145deg,#10264a,#0a1933);
+ border:1px solid #56cfff40;
+ border-radius:22px;
+ padding:20px;
+ margin:15px 0;
+ box-shadow:0 15px 40px #0005;
+}
+
+h2{color:#efc76b;font-size:18px}
+
+.grades{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.grade{
+ background:#ffffff09;
+ border:1px solid #ffffff30;
+ color:white;
+ border-radius:14px;
+ padding:15px 5px;
+ font-family:Cairo;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.grade.active{
+ border-color:#37d7ff;
+ background:#37d7ff20;
+}
+
+.grade span{
+ display:block;
+ font-size:23px;
+}
+
+button,a{font-family:Cairo}
+
+.btn{
+ display:block;
+ width:100%;
+ border:0;
+ border-radius:13px;
+ padding:14px;
+ margin-top:12px;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+ text-align:center;
+ text-decoration:none;
+}
+
+.gold{
+ background:linear-gradient(100deg,#e7b64f,#ffe5a0,#d8a63e);
+ color:#101a2b;
+}
+
+.blue{
+ background:#122d55;
+ color:white;
+ border:1px solid #37d7ff70;
+}
+
+label{
+ display:block;
+ color:#bdeeff;
+ margin:13px 0 6px;
+ font-size:13px;
+}
+
+input,textarea{
+ width:100%;
+ background:#061329;
+ color:white;
+ border:1px solid #56cfff55;
+ border-radius:12px;
+ padding:13px;
+ font-family:Cairo;
+ font-size:14px;
+ outline:none;
+}
+
+textarea{min-height:130px;resize:vertical}
+
+.info{
+ color:#b5c5dc;
+ font-size:12px;
+ line-height:1.9;
+}
+
+#answer{
+ white-space:pre-wrap;
+ line-height:2;
+ background:#061329;
+ border:1px solid #efc76b55;
+ border-radius:13px;
+ padding:15px;
+ margin-top:15px;
+ min-height:60px;
+}
+
+footer{
+ text-align:center;
+ color:#8399b9;
+ font-size:11px;
+ padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">✦</div>
+ <h1>QUREO AI SOLVER PRO</h1>
+ <p class="subtitle">
+ مساعدك الذكي للتعلم وحل التدريبات
+ </p>
+</header>
+
+<div class="container">
+
+<section class="card">
+<h2>✧ اختر القسم الدراسي</h2>
+
+<div class="grades">
+
+<button class="grade active" data-grade="الأول الثانوي">
+<span>📘</span>الأول الثانوي
+</button>
+
+<button class="grade" data-grade="الثاني الثانوي">
+<span>📗</span>الثاني الثانوي
+</button>
+
+<button class="grade" data-grade="الثقافة الإسلامية">
+<span>☪</span>الثقافة الإسلامية
+</button>
+
+<button class="grade" data-grade="Python">
+<span>⌘</span>Python
+</button>
+
+</div>
+
+<p id="selected">القسم المختار: الأول الثانوي</p>
+</section>
+
+<section class="card">
+<h2>✧ منصة كيرو الرسمية</h2>
+
+<p class="info">
+سجّل الدخول بنفسك على منصة كيرو.
+لا تكتب كلمة المرور داخل هذا الموقع.
+</p>
+
+<a class="btn gold"
+href="https://me-portal.qureo.education"
+target="_blank" rel="noopener">
+فتح منصة كيرو ↗
+</a>
+
+</section>
+
+<section class="card">
+
+<h2>✧ إعداد Gemini AI</h2>
+
+<label>مفتاح Gemini API الجديد</label>
+
+<input
+type="password"
+id="apiKey"
+placeholder="أدخل مفتاح API الجديد"
+autocomplete="off">
+
+<p class="info">
+لا تستخدم المفتاح القديم الذي نشرته سابقًا.
+هذا النموذج يرسل السؤال إلى Gemini مباشرة،
+لذلك لا تنشر ملف الموقع بمفتاحك داخله.
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>✧ المساعد الذكي</h2>
+
+<label>السؤال</label>
+
+<textarea id="question"
+placeholder="الصق نص السؤال من منصة كيرو هنا..."></textarea>
+
+<button class="btn gold" id="solve">
+✦ ابدأ الحل الآن
+</button>
+
+<div id="answer">
+ستظهر الإجابة والشرح هنا.
+</div>
+
+</section>
+
+<footer>
+QUREO AI SOLVER PRO
+<br>
+أداة تعليمية مستقلة وليست تابعة رسميًا لمنصة كيرو
+</footer>
+
+</div>
+
+<script>
+
+let selectedGrade="الأول الثانوي";
+
+document.querySelectorAll(".grade").forEach(btn=>{
+
+ btn.onclick=()=>{
+
+ document.querySelectorAll(".grade").forEach(b=>
+ b.classList.remove("active"));
+
+ btn.classList.add("active");
+
+ selectedGrade=btn.dataset.grade;
+
+ document.getElementById("selected").textContent=
+ "القسم المختار: "+selectedGrade;
+
+ };
+
+});
+
+document.getElementById("solve").onclick=async()=>{
+
+ const key=document.getElementById("apiKey").value.trim();
+
+ const question=document.getElementById("question").value.trim();
+
+ const answer=document.getElementById("answer");
+
+ if(!key){
+ answer.textContent="أدخل مفتاح Gemini API الجديد أولاً.";
+ return;
+ }
+
+ if(!question){
+ answer.textContent="اكتب السؤال أولاً.";
+ return;
+ }
+
+ answer.textContent="جارٍ تحليل السؤال...";
+
+ try{
+
+ const prompt=`
+ أنت مساعد تعليمي متخصص.
+ القسم الدراسي: ${selectedGrade}
+
+ اشرح السؤال باللغة العربية المبسطة.
+ اعرض خطوات الحل ثم الإجابة النهائية.
+ لا تخمّن إذا كانت المعلومات غير كافية.
+
+ السؤال:
+ ${question}
+ `;
+
+ const response=await fetch(
+ "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(key),
+ {
+ method:"POST",
+ headers:{"Content-Type":"application/json"},
+ body:JSON.stringify({
+ contents:[{
+ parts:[{text:prompt}]
+ }]
+ })
+ });
+
+ const data=await response.json();
+
+ if(!response.ok){
+ throw new Error(data.error?.message||"خطأ في الاتصال");
+ }
+
+ answer.textContent=
+ data.candidates?.[0]?.content?.parts
+ ?.map(p=>p.text||"").join("\n")
+ ||"لم تصل إجابة.";
+
+ }catch(error){
+
+ answer.textContent="حدث خطأ: "+error.message;
+
+ }
+
+};
+
+</script>
+
+</body>
+</html>
